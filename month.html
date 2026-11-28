@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;background:transparent}
+body{font-family:Georgia,'Times New Roman',serif;color:#5b4636}
+a{display:block;height:100%;min-height:230px;text-decoration:none;color:inherit;border-radius:18px;padding:16px;background:#f8f1e8;border:1px solid #e4cbb6}
+h2{font-weight:normal;font-size:15px;letter-spacing:3px;text-transform:uppercase;text-align:center;color:#8a6c57;margin-bottom:10px}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:13px}
+.h{font-size:10px;letter-spacing:1px;color:#b39580}.d{padding:5px 0;border-radius:50%}.o{color:#d9c4b4}
+.today{background:#c98b6b;color:#fff}.hint{text-align:center;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#b39580;margin-top:10px}
+</style></head><body><a href="https://calendar.google.com/calendar/r/month?authuser=jen.doran.1984@gmail.com" target="_blank" rel="noopener">
+<h2 id="m"></h2><div class="g" id="g"></div><div class="hint">Tap to open calendar</div></a>
+<script>
+const tz='Australia/Brisbane';const n=new Date();
+const p=Object.fromEntries(new Intl.DateTimeFormat('en-AU',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(n).map(x=>[x.type,x.value]));
+const y=+p.year,m=+p.month-1,td=+p.day;
+document.getElementById('m').textContent=new Date(y,m,1).toLocaleDateString('en-AU',{month:'long',year:'numeric'});
+const g=document.getElementById('g');['M','T','W','T','F','S','S'].forEach(x=>g.innerHTML+='<div class="h">'+x+'</div>');
+const first=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),prev=new Date(y,m,0).getDate();
+for(let i=first;i>0;i--)g.innerHTML+='<div class="d o">'+(prev-i+1)+'</div>';
+for(let d=1;d<=dim;d++)g.innerHTML+='<div class="d'+(d==td?' today':'')+'">'+d+'</div>';
+let tail=(7-(first+dim)%7)%7;for(let d=1;d<=tail;d++)g.innerHTML+='<div class="d o">'+d+'</div>';
+</script></body></html>

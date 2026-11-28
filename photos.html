@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%;background:transparent}
+#f{position:relative;height:100%;min-height:230px;border-radius:18px;overflow:hidden;border:1px solid #e4cbb6;background:#f6ece1}
+#f img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 1.5s}#f img.on{opacity:1}</style></head><body>
+<div id="f"><img id="i" alt=""></div><script>
+const ids=['4156284', '31280107', '1809696', '30765724', '5028910', '8200252', '13849282', '5849395', '34621046', '13870977', '37459977', '5028853', '4270997', '5928615', '6628813', '14758630', '31711986', '30294153', '6430742', '17203243', '4558326', '4156290', '18381013', '9025819', '34269408', '5967865', '3013982', '5202773', '4156292', '11073296', '7197052', '34864230', '1660234', '4510853', '3030036', '20392458', '27383726', '2380827', '14003656', '21370319', '7903175', '14209550', '16697773', '15655688', '5364780', '1319849', '1632071', '18873395', '29632033', '36511421', '9579261', '7525670', '6913375', '4346281', '7470512'];
+const dur=[22,26,24,23,25,27,21,24,26,22],cyc=240;
+function pick(){const h=Math.floor((Date.now()-1767225600000)/36e5),r=((h%cyc)+cyc)%cyc;let i=0,s=0;while(i<dur.length&&s+dur[i]<=r){s+=dur[i];i++;}
+const slot=Math.floor(h/cyc)*dur.length+i;return ids[(slot*23+7)%ids.length];}
+let cur=null;const img=document.getElementById('i');
+function show(){const id=pick();if(id===cur)return;cur=id;img.classList.remove('on');
+img.onload=()=>img.classList.add('on');img.src='https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w=1600';}
+show();setInterval(show,600000);
+</script></body></html>

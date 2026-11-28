@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;background:transparent}
+body{font-family:Georgia,'Times New Roman',serif;color:#5b4636}
+.card{height:100%;min-height:230px;border-radius:18px;padding:18px 20px;background:linear-gradient(135deg,#f6ece1 0%,#f1dccb 55%,#e9cfc0 100%);border:1px solid #e4cbb6;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.time{font-size:44px;letter-spacing:1px;color:#6b4a35;line-height:1}
+.date{font-size:14px;letter-spacing:3px;text-transform:uppercase;color:#9a7a63;margin-top:6px}
+.wx{text-align:right;font-size:13px;color:#8a6c57}.wx b{display:block;font-size:26px;font-weight:normal;color:#6b4a35}
+.quote{margin-top:auto;text-align:center;padding:12px 6px 4px;border-top:1px dashed #d8b8a0}
+.quote span{font-style:italic;font-size:clamp(26px,6.2vw,40px);font-weight:bold;background:linear-gradient(90deg,#b5654a,#c98b6b,#8f6a9b);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.5px}
+.bars{display:flex;gap:14px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#9a7a63}
+.bar{flex:1}.track{height:6px;border-radius:6px;background:#ead6c6;margin-top:4px;overflow:hidden}.fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#c98b6b,#a9b388)}
+</style></head><body><div class="card">
+<div class="row"><div><div class="time" id="t">--:--</div><div class="date" id="d"></div></div>
+<div class="wx" id="wx"><b>&nbsp;</b>Atherton</div></div>
+<div class="bars"><div class="bar">Month <span id="mp"></span><div class="track"><div class="fill" id="mf"></div></div></div>
+<div class="bar">Year <span id="yp"></span><div class="track"><div class="fill" id="yf"></div></div></div></div>
+<div class="quote"><span>My frequency creates my reality</span></div></div>
+<script>
+const tz='Australia/Brisbane';
+function tick(){const n=new Date();
+document.getElementById('t').textContent=n.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit',timeZone:tz});
+document.getElementById('d').textContent=n.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',timeZone:tz});
+const p=Object.fromEntries(new Intl.DateTimeFormat('en-AU',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(n).map(x=>[x.type,x.value]));
+const y=+p.year,m=+p.month,dd=+p.day;const dim=new Date(y,m,0).getDate();
+const start=new Date(y,0,1),doy=Math.floor((new Date(y,m-1,dd)-start)/864e5)+1,diy=(y%4==0&&y%100!=0)||y%400==0?366:365;
+const mp=Math.round(dd/dim*100),yp=Math.round(doy/diy*100);
+document.getElementById('mp').textContent=mp+'%';document.getElementById('mf').style.width=mp+'%';
+document.getElementById('yp').textContent=yp+'%';document.getElementById('yf').style.width=yp+'%';}
+tick();setInterval(tick,15000);
+const codes={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',80:'Showers',81:'Showers',82:'Heavy showers',95:'Storms',96:'Storms',99:'Storms'};
+function wx(){fetch('https://api.open-meteo.com/v1/forecast?latitude=-17.27&longitude=145.48&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Australia%2FBrisbane&forecast_days=1')
+.then(r=>r.json()).then(j=>{const c=j.current,d=j.daily;document.getElementById('wx').innerHTML='<b>'+Math.round(c.temperature_2m)+'°</b>'+(codes[c.weather_code]||'')+'<br>H '+Math.round(d.temperature_2m_max[0])+'° · L '+Math.round(d.temperature_2m_min[0])+'°<br>Atherton';})
+.catch(()=>{document.getElementById('wx').innerHTML='<b>☀︎</b>Atherton';});}
+wx();setInterval(wx,1800000);
+</script></body></html>
